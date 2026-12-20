@@ -7,7 +7,8 @@
 
   // header solid on scroll
   var header=document.querySelector('header');
-  function onScroll(){ if(header) header.classList.toggle('solid',window.scrollY>window.innerHeight*.72); }
+  var inner=!document.querySelector('.hero');
+  function onScroll(){ if(header) header.classList.toggle('solid',inner||window.scrollY>window.innerHeight*.72); }
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
   // menu + arch preview swap
