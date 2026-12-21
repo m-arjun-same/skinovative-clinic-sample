@@ -264,3 +264,23 @@ footer{background:linear-gradient(180deg,#2B2D1E,var(--deep))}
 .docmono{font-family:"Libre Caslon Text",serif;font-size:clamp(6rem,14vw,11rem);line-height:.9;color:rgba(250,240,236,.16);position:absolute;top:1.2rem;right:1.4rem}
 .home-faq .book-row p{color:rgba(47,46,30,.78);max-width:62ch;margin-top:.35rem}
 @media(max-width:640px){.sticky-call{left:16px;right:16px;text-align:center}.promo-strip{font-size:11px}}
+
+/* v6 mobile fit */
+@media(max-width:640px){
+ .grid4 .panel .big{font-size:clamp(1.3rem,6vw,1.65rem);overflow-wrap:normal;word-break:normal;hyphens:none}
+ .grid4 .panel .cap{letter-spacing:.18em;font-size:10px}
+ .statement h2{font-size:clamp(1.9rem,8.4vw,2.4rem);padding:0 2vw}
+ footer{padding-bottom:104px}
+ header a,header button{min-height:44px;display:inline-flex;align-items:center}
+ .promo-strip a{padding:.75rem .25rem}
+ .home-faq p a,section p>a strong{padding:.7rem 0;display:inline-block}
+ .stats .lbl{letter-spacing:.16em}
+ .manifesto h2{font-size:clamp(1.85rem,8.6vw,2.3rem)}
+ .phero h1{font-size:clamp(2.4rem,11vw,3.2rem)}
+ input,select,textarea{font-size:16px}
+}
+@media(max-width:640px){.split>*{min-width:0;max-width:100%}.docpanel{width:100%}a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}}
+@media(max-width:380px){.grid4 .panel .big{font-size:1.18rem}.logo{font-size:.95rem;letter-spacing:.16em}}
+@media(max-width:380px){header{padding:.6rem 3vw;gap:.5rem}.logo{font-size:.84rem;letter-spacing:.13em}.logo small{font-size:7px;letter-spacing:.3em;white-space:nowrap}.card h3{font-size:1.22rem}h3 a{overflow-wrap:anywhere}}
+@media(max-width:480px){h2,h3{overflow-wrap:anywhere}a[href^="mailto:"]{overflow-wrap:anywhere}}
+@media(max-width:640px){header .logo{display:block}}
