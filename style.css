@@ -249,3 +249,18 @@ footer{background:linear-gradient(180deg,#2B2D1E,var(--deep))}
 ::selection{background:var(--sage);color:#FFF8F4}
 .hero .panel .big{font-size:clamp(2.2rem,3.8vw,3.9rem)}
 @media(max-width:900px){.statement h2{font-size:clamp(2rem,9vw,2.6rem)}.hero .panel .big{font-size:clamp(2.2rem,10vw,3rem)}}
+
+/* v5 audit: contrast, promo, sticky call, typographic doctor */
+.panel::before{background:linear-gradient(180deg,rgba(35,37,26,.28),rgba(35,37,26,.34) 42%,rgba(35,37,26,.88))!important}
+.panel .big em,.hero .panel .big em{color:#FFB59A}
+.panel .cap{opacity:1;color:#FFF3EC}
+.manifesto .w{opacity:.42;color:var(--esp)}
+.promo-strip{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:center;align-items:center;background:var(--deep);color:#FFF3EC;padding:.95rem 4vw;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.promo-strip strong{color:#FFB59A}.promo-strip a{color:#fff;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.sticky-call{position:fixed;right:16px;bottom:16px;z-index:90;background:var(--car2);color:#FFF8F4;padding:.95rem 1.35rem;border-radius:999px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;box-shadow:0 10px 30px rgba(35,37,26,.35)}
+.sticky-call:hover{background:var(--deep)}
+.docpanel{background:linear-gradient(160deg,#3A3D2A,var(--deep) 72%);color:var(--cream);min-height:420px}
+.docpanel::before{background:radial-gradient(90% 70% at 80% 0%,rgba(201,111,74,.55),transparent 55%)!important}
+.docmono{font-family:"Libre Caslon Text",serif;font-size:clamp(6rem,14vw,11rem);line-height:.9;color:rgba(250,240,236,.16);position:absolute;top:1.2rem;right:1.4rem}
+.home-faq .book-row p{color:rgba(47,46,30,.78);max-width:62ch;margin-top:.35rem}
+@media(max-width:640px){.sticky-call{left:16px;right:16px;text-align:center}.promo-strip{font-size:11px}}
