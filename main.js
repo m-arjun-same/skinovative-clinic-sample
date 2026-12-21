@@ -69,16 +69,9 @@
       var lit=Math.floor(p*words.length);
       words.forEach(function(w,i){ w.style.opacity=i<lit?1:.14; });
     }
-    window.addEventListener('scroll',paint,{passive:true}); paint();
+    var tick=false; window.addEventListener('scroll',function(){ if(!tick){tick=true;requestAnimationFrame(function(){paint();tick=false;});} },{passive:true}); paint();
   });
 
-  // statement parallax
-  document.querySelectorAll('.statement .bg').forEach(function(bg){
-    window.addEventListener('scroll',function(){
-      var r=bg.parentElement.getBoundingClientRect();
-      bg.style.transform='translateY('+(r.top*-0.12)+'px)';
-    },{passive:true});
-  });
 
   // testimonial rotator
   var slides=document.querySelectorAll('.testi .slide'), dots=document.querySelectorAll('.testi .dots button'), cur=0, timer;
@@ -126,15 +119,19 @@
 
   // videos: force play (autoplay muted), pause offscreen
   document.querySelectorAll('video').forEach(function(v){
-    v.muted=true; var p=v.play(); if(p) p.catch(function(){});
+    v.muted=true;
     new IntersectionObserver(function(es){es.forEach(function(en){
-      if(en.isIntersecting){var q=v.play(); if(q)q.catch(function(){});} else v.pause();
-    });},{threshold:.05}).observe(v);
+      if(en.isIntersecting){
+        var so=v.querySelector('source[data-src]');
+        if(so){ so.src=so.dataset.src; so.removeAttribute('data-src'); v.load(); }
+        var q=v.play(); if(q)q.catch(function(){});
+      } else v.pause();
+    });},{threshold:.05,rootMargin:'300px 0px'}).observe(v);
   });
   // Lenis + GSAP magic
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(window.Lenis && !reduce){
-    var lenis=new Lenis({duration:1.15,smoothWheel:true});
+    var lenis=new Lenis({lerp:.09,smoothWheel:true});
     if(window.gsap && window.ScrollTrigger){
       gsap.registerPlugin(ScrollTrigger);
       lenis.on('scroll',ScrollTrigger.update);
@@ -147,13 +144,14 @@
     // hero panels rise + media settle
     gsap.from('.hero .panel',{yPercent:6,opacity:.4,duration:1.2,ease:'expo.out',stagger:.12,delay:.15});
     gsap.from('.hero .badge',{scale:.6,opacity:0,duration:1,ease:'back.out(1.6)',delay:.6});
-    // clip reveals on every media panel
-    gsap.utils.toArray('.card .panel,.split .panel,.look .panel,.mediaband > *').forEach(function(el){
+    var isMobile=window.innerWidth<768;
+    // clip reveals on every media panel (desktop only — paint-heavy on phones)
+    if(!isMobile) gsap.utils.toArray('.card .panel,.split .panel,.look .panel,.mediaband > *').forEach(function(el){
       gsap.fromTo(el,{clipPath:'inset(12% 6% 12% 6% round 999px 999px 0 0)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',duration:1.1,ease:'expo.out',
         scrollTrigger:{trigger:el,start:'top 88%'}});
     });
-    // parallax inside panels
-    gsap.utils.toArray('.panel .bgimg').forEach(function(im){
+    // parallax inside panels (desktop only)
+    if(!isMobile) gsap.utils.toArray('.panel .bgimg').forEach(function(im){
       gsap.fromTo(im,{yPercent:-6,scale:1.12},{yPercent:6,scale:1.12,ease:'none',
         scrollTrigger:{trigger:im.parentElement,start:'top bottom',end:'bottom top',scrub:true}});
     });

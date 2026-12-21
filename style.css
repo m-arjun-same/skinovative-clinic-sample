@@ -210,7 +210,7 @@ footer .cols a:hover{opacity:1;font-style:italic}
 
 .legal a{display:inline-flex;align-items:center;min-height:44px}
 /* media upgrade v2 */
-.panel .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;transition:transform 1.4s var(--ease)}
+.panel .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
 .panel:hover .bgimg{transform:scale(1.07)}
 .panel::before{background:linear-gradient(180deg,rgba(35,37,26,.12),rgba(35,37,26,.18) 45%,rgba(35,37,26,.78));z-index:-2}
 .panel.v2::before,.panel.v3::before,.panel.v4::before{background:linear-gradient(180deg,rgba(35,37,26,.1),rgba(35,37,26,.72))}
@@ -231,7 +231,6 @@ footer .cols a:hover{opacity:1;font-style:italic}
 
 /* restyle v3 rosewater/sage/terracotta */
 body{background:linear-gradient(180deg,var(--cream),#F7E8E0 55%,var(--cream))}
-.panel .bgimg,.pill-img img,.mediaband img,.mediaband video,.statement .bg video,.vman>video{filter:saturate(1.06) sepia(.16) hue-rotate(-9deg) contrast(1.03)}
 .panel::before{background:linear-gradient(180deg,rgba(201,111,74,.14),rgba(35,37,26,.16) 45%,rgba(35,37,26,.8))}
 .panel.v2::before{background:linear-gradient(180deg,rgba(125,140,111,.22),rgba(35,37,26,.74))}
 .panel.v3::before{background:linear-gradient(180deg,rgba(250,240,236,.08),rgba(74,77,56,.78))}
