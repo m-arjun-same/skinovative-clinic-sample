@@ -24,6 +24,7 @@
         prev.querySelector('.cap').textContent=a.dataset.cap||'';
         prev.querySelector('.big').innerHTML=a.dataset.big||'';
         prev.className='panel arch '+(a.dataset.v||'');
+        var im=prev.querySelector('.bgimg'); if(im&&a.dataset.img) im.src=a.dataset.img;
       });
     });
   }
@@ -123,14 +124,49 @@
       encodeURIComponent('Subscribe — Skinovative offers')+'&body='+encodeURIComponent('Please add '+em+' to the offers list.');
   });});
 
-  // Lenis smooth scroll when available
-  if(window.Lenis && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  // videos: force play (autoplay muted), pause offscreen
+  document.querySelectorAll('video').forEach(function(v){
+    v.muted=true; var p=v.play(); if(p) p.catch(function(){});
+    new IntersectionObserver(function(es){es.forEach(function(en){
+      if(en.isIntersecting){var q=v.play(); if(q)q.catch(function(){});} else v.pause();
+    });},{threshold:.05}).observe(v);
+  });
+  // Lenis + GSAP magic
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(window.Lenis && !reduce){
     var lenis=new Lenis({duration:1.15,smoothWheel:true});
-    function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
-    requestAnimationFrame(raf);
     if(window.gsap && window.ScrollTrigger){
       gsap.registerPlugin(ScrollTrigger);
       lenis.on('scroll',ScrollTrigger.update);
-    }
+      gsap.ticker.add(function(t){lenis.raf(t*1000);});
+      gsap.ticker.lagSmoothing(0);
+    } else { (function raf(t){lenis.raf(t);requestAnimationFrame(raf);})(performance.now()); }
+  }
+  if(window.gsap && window.ScrollTrigger && !reduce){
+    gsap.registerPlugin(ScrollTrigger);
+    // hero panels rise + media settle
+    gsap.from('.hero .panel',{yPercent:6,opacity:.4,duration:1.2,ease:'expo.out',stagger:.12,delay:.15});
+    gsap.from('.hero .badge',{scale:.6,opacity:0,duration:1,ease:'back.out(1.6)',delay:.6});
+    // clip reveals on every media panel
+    gsap.utils.toArray('.card .panel,.split .panel,.look .panel,.mediaband > *').forEach(function(el){
+      gsap.fromTo(el,{clipPath:'inset(12% 6% 12% 6% round 999px 999px 0 0)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',duration:1.1,ease:'expo.out',
+        scrollTrigger:{trigger:el,start:'top 88%'}});
+    });
+    // parallax inside panels
+    gsap.utils.toArray('.panel .bgimg').forEach(function(im){
+      gsap.fromTo(im,{yPercent:-6,scale:1.12},{yPercent:6,scale:1.12,ease:'none',
+        scrollTrigger:{trigger:im.parentElement,start:'top bottom',end:'bottom top',scrub:true}});
+    });
+    // statement + video manifesto scrub scale
+    gsap.utils.toArray('.statement .bg video,.vman > video').forEach(function(v){
+      gsap.fromTo(v,{scale:1.18},{scale:1,ease:'none',scrollTrigger:{trigger:v.parentElement,start:'top bottom',end:'bottom top',scrub:true}});
+    });
+    gsap.utils.toArray('.vman-in,.statement h2').forEach(function(el){
+      gsap.from(el,{y:60,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 85%'}});
+    });
+    // headings rise
+    gsap.utils.toArray('.sec-head h2,.phero h1').forEach(function(el){
+      gsap.from(el,{y:44,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 90%'}});
+    });
   }
 })();
